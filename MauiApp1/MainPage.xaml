@@ -1,0 +1,130 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp1.MainPage"
+             Title="SMS Messages">
+
+    <Grid>
+        <!-- No Access Message (Initially Hidden) -->
+        <Label x:Name="NoAccessLabel"
+               Text="No SMS Access Granted"
+               FontSize="18"
+               FontAttributes="Bold"
+               HorizontalOptions="Center"
+               VerticalOptions="Center"
+               IsVisible="False" />
+
+        <!-- SMS List with Pull-to-Refresh -->
+        <RefreshView x:Name="RefreshView"
+                     Refreshing="OnRefreshing"
+                     IsVisible="True">
+
+            <CollectionView x:Name="SmsCollectionView"
+                            IsGrouped="True"
+                            SelectionMode="None">
+
+                <!-- Group Header Template (Phone Number with Summary) -->
+                <CollectionView.GroupHeaderTemplate>
+                    <DataTemplate>
+                        <Grid Padding="15,10" BackgroundColor="#4A90E2">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <Label Grid.Column="0"
+                                   Text="{Binding PhoneNumber}"
+                                   FontSize="16"
+                                   FontAttributes="Bold"
+                                   TextColor="White" />
+
+                            <Label Grid.Column="1"
+                                   FontSize="12"
+                                   TextColor="White"
+                                   HorizontalOptions="End">
+                                <Label.Text>
+                                    <MultiBinding StringFormat="{}{0} msgs | {1} unread">
+                                        <Binding Path="TotalMessages" />
+                                        <Binding Path="UnreadCount" />
+                                    </MultiBinding>
+                                </Label.Text>
+                            </Label>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.GroupHeaderTemplate>
+
+                <!-- Item Template (Individual SMS Messages) -->
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Padding="15,8" RowSpacing="3">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Message Body -->
+                            <Label Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2"
+                                   Text="{Binding Body}"
+                                   FontSize="14"
+                                   TextColor="#333333"
+                                   LineBreakMode="WordWrap" />
+
+                            <!-- Date & Time -->
+                            <Label Grid.Row="1" Grid.Column="0"
+                                   Text="{Binding Date, StringFormat='{0:MMM dd, yyyy HH:mm}'}"
+                                   FontSize="11"
+                                   TextColor="Gray" />
+
+                            <!-- Type (Sent/Received) & Read Status -->
+                            <Label Grid.Row="1" Grid.Column="1"
+                                   FontSize="11"
+                                   HorizontalOptions="End">
+                                <Label.Triggers>
+                                    <!-- Type 1 = Received (Inbox) -->
+                                    <DataTrigger TargetType="Label" Binding="{Binding Type}" Value="1">
+                                        <Setter Property="Text" Value="↓ Received" />
+                                        <Setter Property="TextColor" Value="Green" />
+                                    </DataTrigger>
+                                    <!-- Type 2 = Sent -->
+                                    <DataTrigger TargetType="Label" Binding="{Binding Type}" Value="2">
+                                        <Setter Property="Text" Value="↑ Sent" />
+                                        <Setter Property="TextColor" Value="Blue" />
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
+
+                            <!-- Read/Unread Badge -->
+                            <Label Grid.Row="2" Grid.Column="0"
+                                   FontSize="10"
+                                   FontAttributes="Bold">
+                                <Label.Triggers>
+                                    <DataTrigger TargetType="Label" Binding="{Binding IsRead}" Value="False">
+                                        <Setter Property="Text" Value="● UNREAD" />
+                                        <Setter Property="TextColor" Value="#FF6B6B" />
+                                        <Setter Property="IsVisible" Value="True" />
+                                    </DataTrigger>
+                                    <DataTrigger TargetType="Label" Binding="{Binding IsRead}" Value="True">
+                                        <Setter Property="IsVisible" Value="False" />
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
+
+                            <!-- Separator Line -->
+                            <BoxView Grid.Row="2" Grid.ColumnSpan="2"
+                                     HeightRequest="1"
+                                     Color="#E0E0E0"
+                                     Margin="0,5,0,0" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+            </CollectionView>
+        </RefreshView>
+    </Grid>
+
+</ContentPage>

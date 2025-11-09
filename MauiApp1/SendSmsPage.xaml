@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp1.SendSmsPage"
+             Title="Send SMS">
+
+    <ScrollView>
+        <StackLayout Padding="20" Spacing="15">
+            
+            <!-- Phone Number Input -->
+            <Label Text="Phone Number:" FontSize="16" FontAttributes="Bold" />
+            <Entry x:Name="PhoneNumberEntry" 
+                   Placeholder="Enter phone number or select from contacts"
+                   Keyboard="Telephone" />
+            
+            <!-- Select Contact Button -->
+            <Button x:Name="SelectContactButton"
+                    Text="Select from Contacts"
+                    BackgroundColor="#4A90E2"
+                    TextColor="White"
+                    Clicked="OnSelectContactClicked" />
+            
+            <!-- Message Input -->
+            <Label Text="Message:" FontSize="16" FontAttributes="Bold" />
+            <Editor x:Name="MessageEditor"
+                    Placeholder="Type your message here..."
+                    HeightRequest="150"
+                    MaxLength="160" />
+            
+            <!-- Character Count -->
+            <Label x:Name="CharCountLabel"
+                   Text="0/160 characters"
+                   FontSize="12"
+                   TextColor="Gray"
+                   HorizontalOptions="End" />
+            
+            <!-- Send Button -->
+            <Button x:Name="SendButton"
+                    Text="Send SMS"
+                    BackgroundColor="#28A745"
+                    TextColor="White"
+                    FontSize="16"
+                    Clicked="OnSendSmsClicked" />
+            
+        </StackLayout>
+    </ScrollView>
+
+</ContentPage>

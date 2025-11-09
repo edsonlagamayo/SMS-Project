@@ -1,0 +1,6 @@
+@SmsApi_HostAddress = http://localhost:5140
+
+GET {{SmsApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

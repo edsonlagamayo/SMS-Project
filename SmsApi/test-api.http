@@ -1,0 +1,23 @@
+### Send SMS
+POST https://localhost:5001/api/sms/send
+Content-Type: application/json
+
+{
+  "phoneNumber": "1234567890",
+  "message": "Test message from API"
+}
+
+### Get All Messages
+GET https://localhost:5001/api/sms/messages
+
+### Get Messages by Phone Number
+GET https://localhost:5001/api/sms/messages?phoneNumber=1234567890
+
+### Get Stats
+GET https://localhost:5001/api/sms/stats
+
+### Get Single Message (replace {id} with actual ID)
+GET https://localhost:5001/api/sms/messages/{id}
+
+### Delete Message (replace {id} with actual ID)
+DELETE https://localhost:5001/api/sms/messages/{id}
